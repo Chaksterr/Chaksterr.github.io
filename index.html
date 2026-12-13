@@ -190,11 +190,12 @@ h2{font-size:26px;margin:0;font-weight:800;letter-spacing:-.02em}
 .tag{display:inline-block;font-size:14px;font-weight:500;color:var(--accent);background:var(--accent-bg);border-radius:999px;padding:3px 14px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:8px}
 time{font-size:14px;font-weight:600;color:var(--muted);margin-right:4px;display:inline-block}
-#skillList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));column-gap:56px}
-.sk{padding:14px 0;border-bottom:1px solid var(--border)}
-.sk:last-child{border:0}
-.sk h3{margin:0 0 8px;font-size:16px;font-weight:700}
-.sk .tag{margin:0 6px 6px 0}
+#skillList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:20px}
+.sk{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px 20px 12px;transition:border-color .25s ease}
+.sk:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--border))}
+.sk h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:16px;font-weight:700}
+.sk-n{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
+.sk .tag{margin:0 6px 7px 0;font-size:13px;padding:3px 12px}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:999px;padding:5px 16px;font-size:14px;font-weight:600;transition:background .25s ease,color .25s ease,border-color .25s ease}
 .chip:hover{border-color:var(--accent);color:var(--text)}
@@ -248,10 +249,8 @@ time{font-size:14px;font-weight:600;color:var(--muted);margin-right:4px;display:
 .pj-foot a{display:inline-flex;align-items:center;gap:7px;color:var(--text);text-decoration:none;transition:color .2s}
 .pj-foot a:hover{color:var(--accent)}
 .pj-foot svg{width:17px;height:17px;fill:currentColor}
+.pj-links{display:inline-flex;gap:16px;flex-wrap:wrap}
 .pj-win{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-bg);border-radius:999px;padding:3px 10px}
-.chip .n{font-size:11px;opacity:.65;margin-left:5px}
-.pcount{font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 0}
-.pcount b{color:var(--accent)}
 ::view-transition-group(*){animation-duration:.4s;animation-timing-function:cubic-bezier(.3,.9,.3,1)}
 .tl{position:relative;margin:28px 0 8px}
 .tl::before,.tl::after{content:"";position:absolute;left:50%;top:0;width:2px;transform:translateX(-50%);border-radius:2px}
@@ -345,7 +344,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
       <div class="titles">
         <span class="tag">Data &amp; AI Engineering</span><span class="tag">MLOps &amp; Agentic AI</span><span class="tag">Cloud &amp; DevOps</span>
       </div>
-      <p class="lead">Engineering student building reliable, secure, and scalable systems across <b>AI</b>, <b>data</b>, and <b>DevOps &amp; cloud</b>.</p>
+      <p class="lead">Data &amp; AI engineering student who builds systems end to end: <b>data lakehouses</b>, <b>LLM agents</b> and <b>computer vision</b> models, shipped to production with <b>MLOps</b>, <b>Kubernetes</b> and Infrastructure as Code.</p>
       <a class="btn alt" href="#contact">
         <svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>Contact Me
       </a>
@@ -421,7 +420,6 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
         <button class="chip" data-f="devops">DevOps</button><button class="chip" data-f="web">Web</button><button class="chip" data-f="other">Other</button>
       </div>
     </div>
-    <p class="pcount" id="pcount" aria-live="polite"></p>
     <div class="pgrid" id="projList"></div>
   </section>
 
@@ -470,24 +468,29 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
 </dialog>
 <script>
 var P=[
+{t:"Lineo – Lineage-Aware AI Copilot for dbt",c:"ai data",d:"Turns a dbt project into a column-level lineage graph in Neo4j (parsed with SQLGlot), then answers “what breaks if I drop this?”, “where does this number come from?” or “where is personal data?” with a diagram. Graph retrieval finds the right tables 97% of the time vs 41–56% for classic RAG. Ships as a web copilot and an MCP server.",x:["dbt","Neo4j","SQLGlot","Azure OpenAI","MCP","RAGAS","MLflow","FastAPI"],u:"https://github.com/Chaksterr/Lineo"},
+{t:"LAPI Tunisie – License Plate Recognition",c:"ai",d:"Reads Tunisian license plates in photos and videos: YOLO11 vehicle and plate detection (mAP50 0.995), a CRNN trained with CTC that reads 88% of plates fully right (vs 84% for Azure AI Vision, 10× faster and offline), and ByteTrack tracking with plate voting. MLOps cycle with an MLflow quality gate and an in-browser demo.",x:["PyTorch","YOLO11","CRNN","ByteTrack","FastAPI","MLflow","Hugging Face","Datadog"],u:"https://github.com/Chaksterr/LAPI-Tunisie",w:"https://huggingface.co/spaces/Chakster/lapi-tunisie"},
+{t:"Unisson – Customer 360 on Azure Databricks",c:"data devops",d:"Identity resolution on Airbnb Paris: finds the real operator behind many host accounts (Jaro-Winkler + connected components), segments hosts and guests with KMeans, and builds a 360 view on a medallion architecture. Finding: 3.9% of operators run 28% of Paris listings. 17 Azure resources provisioned and torn down with Terraform.",x:["Azure Databricks","PySpark","Delta Lake","dbt","Unity Catalog","MLflow","Terraform","GitHub Actions"],u:"https://github.com/Chaksterr/Unisson"},
 {t:"Churnhouse – Telecom Churn Lakehouse",c:"data devops",d:"End-to-end lakehouse (Iceberg, dbt on Trino, Airflow) that predicts which telecom customers will churn and explains why. High-risk customers churn at 83%, against 12% for low-risk ones.",x:["Trino","dbt","Iceberg","MinIO","Airflow","Superset","Docker","GitHub Actions"],u:"https://github.com/Chaksterr/churnhouse"},
-{t:"MLOps Pipeline Architecture",c:"ai data",d:"Pipeline forecasting French electricity demand (XGBoost, Prophet, Holt-Winters) with Prefect, DVC/MinIO and MLflow. The best model is served via BentoML with Evidently drift detection and Streamlit.",x:["Prefect","DVC","MLflow","BentoML","Evidently"]},
-{t:"AI Campus Learning Platform",c:"ai web",cup:true,d:"Multilingual RAG platform with auto-generated quizzes, flashcards, Tunisian-dialect audio and a professor dashboard.",x:["Qdrant","Gemini","FastAPI","RAG"]},
-{t:"CareTalk",c:"ai",d:"French medical chatbot giving accurate, context-aware information on breast cancer, pneumonia and heart failure, built on fine-tuned GPT-2 models.",x:["Python","GPT-2","NLP","Streamlit"],u:"https://github.com/Chaksterr/CareTalk"},
+{t:"Kilowise – MLOps for Electricity Forecasting",c:"ai data",d:"Forecasts French electricity demand from live RTE data, end to end: Prefect pipeline with DVC/MinIO versioning and Great Expectations validation, XGBoost vs Prophet vs Holt-Winters tracked in MLflow, the champion served with BentoML, and Evidently drift detection that retriggers training.",x:["Prefect","DVC","MLflow","BentoML","Evidently","XGBoost","Streamlit","Docker"],u:"https://github.com/Chaksterr/Kilowise"},
 {t:"Hyrio – AI-Powered Recruitment Platform",c:"ai web",d:"Full-stack ATS platform built at KPIT integrating local LLMs (Ollama) for automated candidate scoring, CV parsing, and pipeline insights, alongside Google Workspace OAuth2 automation (Calendar, Meet, Gmail, Forms).",x:["React","TypeScript","FastAPI","PostgreSQL","Ollama","Llama 3.2","Tailwind"],u:"https://github.com/Chaksterr/Hyrio"},
+{t:"AI Campus Learning Platform",c:"ai web",cup:true,d:"Multilingual RAG platform with auto-generated quizzes, flashcards, Tunisian-dialect audio and a professor dashboard.",x:["Qdrant","Gemini","FastAPI","RAG"]},
+{t:"HAGate – High-Availability Two-Site Network",c:"devops",d:"Two-site infrastructure automated with Vagrant and Ansible. OPNsense handles NAT and an IKEv2 IPsec tunnel, while HAProxy and Keepalived share a virtual IP in front of Apache/PHP and MySQL. v2 adds disaster recovery: k3s, MySQL replication, backups, Prometheus/Grafana and a tested failover/failback.",x:["OPNsense","IPsec","HAProxy","Keepalived","k3s","Prometheus","Ansible","Vagrant"],u:"https://github.com/Chaksterr/HAGate"},
+{t:"Hadoop Lab",c:"data devops",d:"Big-data lab on a laptop, built as Infrastructure as Code with Vagrant and Ansible, one cluster per branch: HDFS/YARN with Spark, NameNode high availability (ZooKeeper, JournalNodes), Hive + HBase HA, JanusGraph on HBase, and a 3-node Kafka cluster with real-time streaming.",x:["Hadoop","Spark","Hive","HBase","Kafka","JanusGraph","ZooKeeper","Ansible"],u:"https://github.com/Chaksterr/Hadoop-LAB"},
 {t:"Kubernetes Infrastructure as Code",c:"devops",d:"Complete DevOps platform provisioning a multi-node Kubernetes cluster via Vagrant and Ansible, featuring automated CI/CD (Gitea, Jenkins, Nexus), Traefik ingress, NFS storage, and full-stack observability with Loki and Grafana.",x:["Kubernetes","Ansible","Jenkins","Traefik","Grafana","Loki","Vagrant"],u:"https://github.com/Chaksterr/K8S_IAC"},
+{t:"Semaflow – One-Click DevOps Stack",c:"devops web",d:"FastAPI + Streamlit dashboard that drives Ansible to deploy a full Kubernetes DevOps stack in one click (GitLab, Argo CD, SonarQube, Longhorn, Prometheus/Grafana), with live playbook logs. Built during my platform engineering internship.",x:["FastAPI","Streamlit","Ansible","Kubernetes","Argo CD","Longhorn"],u:"https://github.com/Chaksterr/Semaflow"},
 {t:"Agentic Web Scraper",c:"ai data",d:"Autonomous scraper combining Stagehand agents and a custom LangGraph agent, with cached LLM-generated CSS schemas to cut extraction costs.",x:["LangGraph","Stagehand","Microsoft Foundry"],u:"https://github.com/Chaksterr/Agentic-Web-Scraper"},
 {t:"Agentic AI Assistant for Football Analytics",c:"ai",d:"LangChain agent with tools for player form, fatigue, injuries, opponents and weather to support coaches.",x:["LangChain","Llama","Streamlit","Tavily"],u:"https://github.com/Chaksterr/Brentford-FC-Analytics"},
-{t:"RepoBox",c:"data",d:"GitHub analytics platform that collects, analyzes and visualizes repository data using graph, document and cache databases, with interactive dashboards.",x:["Python","Graph DB","Document DB","Dashboards"],u:"https://github.com/Chaksterr/RepoBox"},
-{t:"Hadoop Lab",c:"data devops",d:"Hadoop 3.3.6 clusters built as Infrastructure as Code with Vagrant and Ansible, one per branch: HDFS/YARN with Spark, high availability with automatic NameNode failover (ZooKeeper, JournalNodes), and Hive + HBase.",x:["Hadoop","Spark","Hive","HBase","ZooKeeper","Ansible","Vagrant"],u:"https://github.com/Chaksterr/Hadoop-LAB"},
+{t:"SocialSteps (Tawasol) – Social Skills Trainer",c:"ai web",d:"Mobile-first app built at the GDG Master Faster 3.0 hackathon that helps autistic children aged 7–15 practise social situations: AI-generated scenarios, conversations with a virtual peer, emotion recognition, adaptive difficulty and non-judgmental feedback.",x:["React Native","Expo","TypeScript","LLM"],u:"https://github.com/Chaksterr/Tawasol"},
 {t:"Cagnotte – Blockchain Crowdfunding",c:"web other",d:"Decentralized crowdfunding platform on Ethereum where smart contracts hold the funds. Creators withdraw only after approval by at least 50% of donors, and every donor is refunded if the goal is missed.",x:["Solidity","Hardhat","Ethereum","ethers.js","MetaMask","React","Tailwind CSS"],u:"https://github.com/Chaksterr/Crowdfunding-blockchain"},
-{t:"HAGate – High-Availability Two-Site Network",c:"devops",d:"Two-site infrastructure automated with Vagrant and Ansible. OPNsense handles NAT and the IPsec gateway, while HAProxy and Keepalived share a virtual IP for failover in front of an Apache/PHP and MySQL stack.",x:["OPNsense","IPsec","HAProxy","Keepalived","Ansible","Vagrant"],u:"https://github.com/Chaksterr/HAGate"},
+{t:"Hospital Management System",c:"web",d:"Multi-tenant healthcare backend built with Spring Boot 3 and vertical TDD, featuring schema-per-tenant isolation, Spring Security with JWT, role-based access control (RBAC), and automated integration testing.",x:["Java","Spring Boot","Spring Security","JWT","MySQL","Hibernate","TDD"],u:"https://github.com/Chaksterr/Hospital-Management-System"},
+{t:"RepoBox",c:"data",d:"GitHub analytics platform that collects, analyzes and visualizes repository data using graph, document and cache databases, with interactive dashboards.",x:["Python","Graph DB","Document DB","Dashboards"],u:"https://github.com/Chaksterr/RepoBox"},
+{t:"MiniSplit",c:"web other",d:"Full-stack expense sharing platform with greedy debt-settlement algorithms, group budget analytics, JWT auth, receipt uploads, and real-time activity feeds.",x:["Next.js","NestJS","TypeScript","PostgreSQL","TypeORM","Tailwind CSS","Zustand"],u:"https://github.com/Chaksterr/MiniSplit"},
+{t:"CareTalk",c:"ai",d:"French medical chatbot giving accurate, context-aware information on breast cancer, pneumonia and heart failure, built on fine-tuned GPT-2 models.",x:["Python","GPT-2","NLP","Streamlit"],u:"https://github.com/Chaksterr/CareTalk"},
+{t:"Technologies Sémantiques",c:"data other",d:"Semantic Web project modeling maritime transport with RDF, RDFS, SPARQL, OWL and SWRL.",x:["RDF","SPARQL","OWL","SWRL"],u:"https://github.com/Chaksterr/Technologies-Semantiques"},
 {t:"Athletalk – Individual Sports News",c:"web",d:"Responsive web platform for fans of golf, tennis, boxing, UFC, MotoGP and F1, with user accounts, dedicated news pages and event countdowns, plus a calendar and leaderboard for Formula 1.",x:["PHP","JavaScript","HTML","CSS","Figma"],u:"https://github.com/P0TER19/ATHLETALK"},
 {t:"Matrix Manipulator",c:"web other",d:"Python and Streamlit web app for generating and manipulating different types of matrices, with user login and a history of each user's operations.",x:["Python","Streamlit","Poetry"],u:"https://github.com/chameauu/Matrix_Manipulator"},
-{t:"MPA Metaheuristics",c:"other",d:"Implementation of the Marine Predators Algorithm (MPA), a nature-inspired metaheuristic based on Lévy flight and Brownian motion, benchmarked on CEC2017 functions with interactive Streamlit visualization.",x:["Python","Optimization","Metaheuristics","CEC2017","Streamlit"],u:"https://github.com/MohamedYassineAbid/MPA-metaheuristics"},
-{t:"Technologies Sémantiques",c:"data other",d:"Semantic Web project modeling maritime transport with RDF, RDFS, SPARQL, OWL and SWRL.",x:["RDF","SPARQL","OWL","SWRL"],u:"https://github.com/Chaksterr/Technologies-Semantiques"},
-{t:"Hospital Management System",c:"web",d:"Multi-tenant healthcare backend built with Spring Boot 3 and vertical TDD, featuring schema-per-tenant isolation, Spring Security with JWT, role-based access control (RBAC), and automated integration testing.",x:["Java","Spring Boot","Spring Security","JWT","MySQL","Hibernate","TDD"],u:"https://github.com/Chaksterr/Hospital-Management-System"},
-{t:"MiniSplit",c:"web other",d:"Full-stack expense sharing platform with greedy debt-settlement algorithms, group budget analytics, JWT auth, receipt uploads, and real-time activity feeds.",x:["Next.js","NestJS","TypeScript","PostgreSQL","TypeORM","Tailwind CSS","Zustand"],u:"https://github.com/Chaksterr/MiniSplit"}
+{t:"MPA Metaheuristics",c:"other",d:"Implementation of the Marine Predators Algorithm (MPA), a nature-inspired metaheuristic based on Lévy flight and Brownian motion, benchmarked on CEC2017 functions with interactive Streamlit visualization.",x:["Python","Optimization","Metaheuristics","CEC2017","Streamlit"],u:"https://github.com/MohamedYassineAbid/MPA-metaheuristics"}
 ];
 var E=[
 {t:"AI & Full-Stack Engineering Intern",y:"2026",m:"KPIT, Sfax",d:"Built an AI recruitment platform (FastAPI, PostgreSQL, React, TypeScript) with Google Workspace OAuth2 integrations. Implemented a switchable LLM layer (Ollama/cloud) powering ATS scoring, CV parsing and a RAG assistant.",x:["FastAPI","React","TypeScript","PostgreSQL","RAG","Ollama"]},
@@ -498,11 +501,15 @@ var D=[
 {t:"Engineering Degree in Computer Science – Data Engineering",m:"Sep 2022 — Jul 2027",d:"Faculty of Sciences of Sfax",x:["AI Engineering","DevOps & Cloud","MLOps","Big Data Architecture","Data Pipelines","Distributed Systems","Algorithms & Data Structures","Relational Databases"]}
 ];
 var S=[
-["Artificial Intelligence","LangChain,LangGraph,RAG,Fine-tuning,NLP,Computer Vision,Hugging Face,TensorFlow,FastAPI,MLflow,Metaflow,DVC,Prefect,BentoML,Evidently AI,Great Expectations,Microsoft Foundry,OpenAI API,Google Gemini,LLM Agents"],
-["Data & Visualization","ETL,ELT,Batch Processing,Streaming,PySpark,Hadoop,YARN,Hive,Airflow,dbt,Trino,Apache Iceberg,Talend,Pentaho,PostgreSQL,MongoDB,Neo4j,Memgraph,MinIO,Power BI,Apache Superset,Plotly,Streamlit"],
-["DevOps & IaC","Docker,Kubernetes,Helm,Terraform,Ansible,Vagrant,Jenkins,GitLab CI/CD,GitHub Actions,Argo CD,SonarQube,Trivy,Nexus Repository,HashiCorp Nomad"],
-["Cloud & Monitoring","Azure,GCP,CloudStack,Virtualization,Linux,HAProxy,Traefik,Prometheus,Grafana,Loki"],
-["Languages & Tools","Python,C/C++,Java,SQL/PLSQL,TypeScript,React,Git"]
+["AI & LLM Engineering","LLM Agents,LangChain,LangGraph,RAG,MCP,Fine-tuning,NLP,Prompt Engineering,RAGAS,Azure OpenAI,Microsoft Foundry,Google Gemini,Ollama,Hugging Face"],
+["Machine Learning & Computer Vision","PyTorch,TensorFlow,Scikit-learn,XGBoost,Prophet,Time-Series Forecasting,Computer Vision,YOLO,OCR / CRNN,Object Tracking,KMeans,Entity Resolution"],
+["MLOps","MLflow,DVC,Prefect,BentoML,Evidently AI,Great Expectations,Metaflow,Model Registry,Drift Monitoring,Datadog"],
+["Data Engineering","PySpark,Azure Databricks,Delta Lake,Unity Catalog,Apache Iceberg,dbt,Trino,Airflow,Kafka,Hadoop (HDFS / YARN),Hive,HBase,ETL / ELT,Batch & Streaming,Medallion Architecture,Talend,Pentaho"],
+["Databases & Storage","PostgreSQL,MySQL,MongoDB,Neo4j,Memgraph,JanusGraph,Qdrant,MinIO,ADLS Gen2,RDF / SPARQL"],
+["Analytics & Visualization","Power BI,Apache Superset,Databricks Dashboards,Plotly,Streamlit"],
+["DevOps & IaC","Docker,Kubernetes,k3s,Helm,Terraform,Ansible,Vagrant,Jenkins,GitLab CI/CD,GitHub Actions,Argo CD,SonarQube,Trivy,Nexus Repository,HashiCorp Nomad"],
+["Cloud, Networking & Monitoring","Azure,GCP,CloudStack,Linux,Virtualization,OPNsense,IPsec VPN,HAProxy,Keepalived,Traefik,Prometheus,Grafana,Loki"],
+["Languages & Frameworks","Python,SQL / PL-SQL,Java,C / C++,TypeScript,JavaScript,FastAPI,React,React Native,Next.js,NestJS,Spring Boot,Solidity,Git"]
 ];
 
 function tg(k){return '<span class="tag">'+k.trim()+'</span>';}
@@ -532,21 +539,17 @@ document.getElementById("projList").innerHTML=P.map(function(o,i){
 var cs=(o.c||"other").split(" ");
 return '<article class="pcard pj rv" data-c="'+(o.c||'')+'" style="view-transition-name:pj'+i+'">'
 +'<div class="pj-body"><span class="pj-kind">'+cs.map(function(k){return CATN[k];}).join(" · ")+'</span><h3>'+o.t+'</h3><p>'+o.d+'</p><div class="meta">'+o.x.map(tg).join('')+'</div></div>'
-+'<div class="pj-foot">'+(o.u?'<a target="_blank" rel="noopener" href="'+o.u+'">'+ghSvg+'Source code ↗</a>':'<span>No public repo</span>')
++'<div class="pj-foot"><span class="pj-links">'+(o.u?'<a target="_blank" rel="noopener" href="'+o.u+'">'+ghSvg+'Code ↗</a>':'<span>No public repo</span>')
++(o.w?'<a target="_blank" rel="noopener" href="'+o.w+'">Live demo ↗</a>':'')+'</span>'
 +(o.cup?'<span class="pj-win">🏆 Winner</span>':'')+'</div></article>';}).join('');
-document.querySelectorAll("#filters .chip").forEach(function(c){var f=c.getAttribute("data-f");
-var n=f==="all"?P.length:P.filter(function(o){return (" "+o.c+" ").indexOf(" "+f+" ")>-1;}).length;
-c.insertAdjacentHTML("beforeend",'<span class="n">'+n+'</span>');});
 
-function pcount(n){document.getElementById("pcount").innerHTML='Showing <b>'+n+'</b> of '+P.length+' projects';}
-pcount(P.length);
 document.getElementById("filters").onclick=function(e){
 var b=e.target.closest(".chip");if(!b||b.classList.contains("on"))return;
 var f=b.getAttribute("data-f");
 document.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",c===b);});
-function apply(){var n=0;document.querySelectorAll("#projList .pcard").forEach(function(c){
+function apply(){document.querySelectorAll("#projList .pcard").forEach(function(c){
 var ok=f==="all"||(" "+c.getAttribute("data-c")+" ").indexOf(" "+f+" ")>-1;
-c.hidden=!ok;if(ok){n++;c.classList.add("show");}});pcount(n);}
+c.hidden=!ok;if(ok)c.classList.add("show");});}
 if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(apply);else apply();};
 
 /* spotlight border on project cards */
@@ -558,7 +561,7 @@ document.getElementById("expList").innerHTML=tl(E);
 document.getElementById("eduList").innerHTML=D.map(function(o){
 return '<article class="pcard rv"><h3>'+o.t+'</h3><time>'+o.m+'</time><p>'+o.d+'</p>'+(o.x&&o.x.length?'<div class="meta">'+o.x.map(tg).join('')+'</div>':'')+'</article>';}).join('');
 document.getElementById("skillList").innerHTML=S.map(function(s){
-return '<div class="sk"><h3>'+s[0]+'</h3>'+s[1].split(",").map(tg).join('')+'</div>';}).join('');
+var k=s[1].split(",");return '<div class="sk"><h3>'+s[0]+'<span class="sk-n">'+k.length+'</span></h3>'+k.map(tg).join('')+'</div>';}).join('');
 reveal();
 
 var root=document.documentElement,tx=-999,ty=-999,cx=-999,cy=-999;
