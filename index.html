@@ -328,7 +328,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
     <li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-actions">
-    <a class="btn cvtop" id="cv" data-cv aria-haspopup="dialog" href="assets/Ahmed_Chakcha_CV.pdf" download="Ahmed_Chakcha_CV.pdf">
+    <a class="btn cvtop" id="cv" data-cv data-goatcounter-click="cv-preview" aria-haspopup="dialog" href="assets/Ahmed_Chakcha_CV.pdf" download="Ahmed_Chakcha_CV.pdf">
       <svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
       <span class="hide-sm">Download </span>CV
     </a>
@@ -388,7 +388,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
                       <a href="https://linkedin.com/in/ahmed-chakcha" target="_blank" rel="noopener"><i>LinkedIn</i><span>in/ahmed-chakcha</span></a>
                       <a href="https://github.com/Chaksterr" target="_blank" rel="noopener"><i>GitHub</i><span>github.com/Chaksterr</span></a>
                     </div>
-                    <a class="b-band" data-cv aria-haspopup="dialog" href="assets/Ahmed_Chakcha_CV.pdf" download="Ahmed_Chakcha_CV.pdf"><b>Download CV</b><small>PDF ↓</small></a>
+                    <a class="b-band" data-cv data-goatcounter-click="cv-preview" aria-haspopup="dialog" href="assets/Ahmed_Chakcha_CV.pdf" download="Ahmed_Chakcha_CV.pdf"><b>Download CV</b><small>PDF ↓</small></a>
                   </div>
                 </div>
               </div>
@@ -460,8 +460,8 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
 <dialog class="cvm" id="cvm" aria-labelledby="cvmTitle">
   <div class="cvm-hd">
     <div class="cvm-t"><b id="cvmTitle">Ahmed Chakcha · CV</b><small id="cvmInfo">PDF preview</small></div>
-    <a class="btn alt" href="assets/Ahmed_Chakcha_CV.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="lbl">Open</span></a>
-    <a class="btn" href="assets/Ahmed_Chakcha_CV.pdf" download="Ahmed_Chakcha_CV.pdf"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span class="lbl">Download</span></a>
+    <a class="btn alt" data-goatcounter-click="cv-open-tab" href="assets/Ahmed_Chakcha_CV.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="lbl">Open</span></a>
+    <a class="btn" data-goatcounter-click="cv-download" href="assets/Ahmed_Chakcha_CV.pdf" download="Ahmed_Chakcha_CV.pdf"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span class="lbl">Download</span></a>
     <button class="cvm-x" type="button" id="cvmClose" aria-label="Close preview"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="cvm-bd" id="cvmPages"><div class="cvm-ld" id="cvmLd"><i></i>Loading CV…</div></div>
@@ -681,5 +681,6 @@ document.getElementById("cvmClose").onclick=function(){dlg.close();};
 dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});
 })();
 </script>
+<script data-goatcounter="https://chakster.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
